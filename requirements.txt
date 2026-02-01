@@ -1,5 +1,5 @@
 fastapi==0.115.5
-uvicorn[standard]==0.34.0
+uvicorn==0.34.0
 requests==2.32.3
 beautifulsoup4==4.12.3
 supabase==2.10.0

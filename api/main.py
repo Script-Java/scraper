@@ -139,9 +139,9 @@ class PerfumeListResponse(BaseModel):
 @app.on_event("startup")
 async def startup_event():
     """Run database migration on startup"""
-    print("🚀 Starting Perfume API...")
+    print("Starting Perfume API...")
     await run_migration()
-    print("✅ API ready!")
+    print("API ready!")
 
 
 # Health check endpoint

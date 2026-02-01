@@ -57,13 +57,13 @@ async def run_migration():
         
         # Execute migration using raw SQL
         response = supabase.rpc('exec_sql', {'sql': migration_sql}).execute()
-        print("✅ Database migration completed successfully")
+        print("Database migration completed successfully")
         return True
         
     except Exception as e:
         # Table might already exist or we're using a different approach
-        print(f"⚠️  Migration note: {str(e)}")
-        print("💡 If table doesn't exist, create it manually in Supabase SQL Editor with:")
+        print(f"Migration note: {str(e)}")
+        print("f Table doesn't exist, create it manually in Supabase SQL Editor with:")
         print("""
         CREATE TABLE IF NOT EXISTS perfumes (
             id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
@@ -100,11 +100,11 @@ async def insert_perfume(perfume_data: Dict[str, Any]) -> Optional[Dict[str, Any
     try:
         response = supabase.table("perfumes").insert(perfume_data).execute()
         if response.data:
-            print(f"✅ Inserted perfume: {perfume_data.get('name', 'Unknown')}")
+            print(f"Inserted perfume: {perfume_data.get('name', 'Unknown')}")
             return response.data[0]
         return None
     except Exception as e:
-        print(f"❌ Error inserting perfume {perfume_data.get('name', 'Unknown')}: {str(e)}")
+        print(f"Error inserting perfume {perfume_data.get('name', 'Unknown')}: {str(e)}")
         return None
 
 
@@ -127,11 +127,11 @@ async def insert_perfumes_batch(perfumes: List[Dict[str, Any]]) -> int:
         ).execute()
         
         count = len(response.data) if response.data else 0
-        print(f"✅ Inserted/updated {count} perfumes")
+        print(f"Inserted/updated {count} perfumes")
         return count
         
     except Exception as e:
-        print(f"❌ Error batch inserting perfumes: {str(e)}")
+        print(f"Error batch inserting perfumes: {str(e)}")
         # Try inserting one by one as fallback
         success_count = 0
         for perfume in perfumes:
@@ -162,7 +162,7 @@ async def get_all_perfumes(limit: int = 100, offset: int = 0) -> List[Dict[str, 
         return response.data if response.data else []
         
     except Exception as e:
-        print(f"❌ Error fetching perfumes: {str(e)}")
+        print(f"Error fetching perfumes: {str(e)}")
         return []
 
 
@@ -187,7 +187,7 @@ async def get_perfume_by_id(perfume_id: str) -> Optional[Dict[str, Any]]:
         return None
         
     except Exception as e:
-        print(f"❌ Error fetching perfume {perfume_id}: {str(e)}")
+        print(f"Error fetching perfume {perfume_id}: {str(e)}")
         return None
 
 
@@ -212,7 +212,7 @@ async def search_perfumes(query: str, limit: int = 50) -> List[Dict[str, Any]]:
         return response.data if response.data else []
         
     except Exception as e:
-        print(f"❌ Error searching perfumes: {str(e)}")
+        print(f"Error searching perfumes: {str(e)}")
         return []
 
 
@@ -231,7 +231,7 @@ async def get_perfume_count() -> int:
         return response.count if hasattr(response, 'count') else 0
         
     except Exception as e:
-        print(f"❌ Error counting perfumes: {str(e)}")
+        print(f"Error counting perfumes: {str(e)}")
         return 0
 
 

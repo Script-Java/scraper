@@ -1,3 +1,4 @@
+
 -- Migration: Create perfumes table
 -- Run this in Supabase SQL Editor if auto-migration doesn't work
 
